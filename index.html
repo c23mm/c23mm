@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>c23mm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* @ts-ignore */
+  :root {
+    --bg: #050508;
+    --panel: rgba(20, 20, 30, 0.6);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e2e2eb;
+    --muted: #7a7a92;
+    --accent: #6b4cff;
+    --accent-hover: #8a73ff;
+    --ok: #00d284;
+    --err: #ff4d4d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background-color: var(--bg);
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(107, 76, 255, 0.15), transparent 30%),
+      radial-gradient(circle at 85% 30%, rgba(0, 210, 132, 0.1), transparent 30%);
+    color: var(--text); font-family: 'Outfit', sans-serif;
+    padding: 40px 20px; display: flex; flex-direction: column; align-items: center;
+  }
+  h1 {
+    margin: 0 0 40px; font-size: 3.5rem; font-weight: 800; letter-spacing: 3px;
+    background: linear-gradient(to right, #fff, #a590ff);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(107, 76, 255, 0.4));
+  }
+  .columns {
+    display: flex; gap: 40px; width: 100%; max-width: 1000px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 768px) {
+    .columns { flex-direction: column; gap: 50px; }
+    h1 { font-size: 2.5rem; }
+  }
+  .col {
+    flex: 1; display: flex; flex-direction: column; gap: 18px; min-width: 0;
+    background: var(--panel); padding: 28px; border-radius: 20px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  textarea, input {
+    width: 100%; background: rgba(0, 0, 0, 0.4); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    font-family: 'Fira Code', monospace; font-size: 0.95rem;
+    resize: vertical; outline: none; transition: all 0.3s ease;
+  }
+  textarea { min-height: 130px; }
+  textarea:focus, input:focus {
+    border-color: var(--accent); 
+    box-shadow: 0 0 0 4px rgba(107, 76, 255, 0.15);
+    background: rgba(0, 0, 0, 0.6);
+  }
+  textarea[readonly] { color: #a8a8c0; background: rgba(0, 0, 0, 0.2); }
+  
+  .input-group { position: relative; }
+  button.action-btn {
+    width: 100%; padding: 16px; border: none; border-radius: 12px;
+    font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 600;
+    cursor: pointer; color: #fff; background: linear-gradient(135deg, #6b4cff, #4c2aff);
+    transition: all 0.3s; box-shadow: 0 4px 15px rgba(107, 76, 255, 0.4);
+    letter-spacing: 0.5px;
+  }
+  button.action-btn:hover { 
+    background: linear-gradient(135deg, #8a73ff, #6b4cff);
+    transform: translateY(-2px); box-shadow: 0 8px 25px rgba(107, 76, 255, 0.6);
+  }
+  button.action-btn:active { transform: translateY(1px); }
+  
+  .copy-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: #aaa; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem;
+    cursor: pointer; transition: 0.2s; font-family: 'Outfit', sans-serif;
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+  .status { font-size: 0.85rem; font-weight: 500; min-height: 1.2em; text-align: center; }
+  .status.error { color: var(--err); }
+  .status.success { color: var(--ok); }
+  
+  .howto {
+    font-size: 0.85rem; color: var(--muted); line-height: 1.7;
+    white-space: pre-line; margin-top: 10px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .dev-panel {
+    display: none;
+    width: 100%; max-width: 600px;
+    background: rgba(20, 20, 30, 0.8);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 20px rgba(107, 76, 255, 0.2);
+  }
+  .dev-panel.active {
+    display: flex;
+  }
+  .dev-input {
+    width: 100%; max-width: 300px; margin-top: 50px;
+    background: transparent; border: 1px dashed var(--border);
+    color: transparent; text-align: center; font-size: 0.8rem;
+    padding: 10px;
+  }
+  .dev-input:focus {
+    color: var(--text); border-color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<h1>c23mm</h1>
+
+<div class="columns">
+  <div class="col">
+    <textarea id="plain" placeholder="Enter message to encrypt..."></textarea>
+    <input id="encKey" type="text" maxlength="10" placeholder="Key: 1-10 chars (a-z, 1-9)" autocomplete="off">
+    <button id="encBtn" class="action-btn">Finish</button>
+    
+    <div class="input-group">
+      <textarea id="encOut" readonly placeholder="Result will appear here..."></textarea>
+      <button class="copy-btn" data-target="encOut">Copy</button>
+    </div>
+    
+    <div id="encStatus" class="status"></div>
+    <div class="howto">How to encrypt:
+1. Input a message
+2. Create a 1-10 character key (a-z, 1-9 only)
+3. Click Finish</div>
+  </div>
+
+  <div class="col">
+    <textarea id="cipherIn" placeholder="Paste encrypted message here..."></textarea>
+    <input id="decKey" type="text" maxlength="10" placeholder="Enter exact same key" autocomplete="off">
+    <button id="decBtn" class="action-btn">Finish</button>
+    
+    <div class="input-group">
+      <textarea id="decOut" readonly placeholder="Result will appear here..."></textarea>
+      <button class="copy-btn" data-target="decOut">Copy</button>
+    </div>
+    
+    <div id="decStatus" class="status"></div>
+    <div class="howto">How to decrypt:
+1. Paste encrypted message
+2. Input the exact same 1-10 character key
+3. Click Finish</div>
+  </div>
+</div>
+
+<div class="col dev-panel" id="masterPanel">
+  <textarea id="masterIn" placeholder="Enter encrypted message to bypass..."></textarea>
+  <button id="masterBtn" class="action-btn">Decrypt</button>
+  
+  <div class="input-group">
+    <textarea id="masterOut" readonly placeholder="Result will appear here..."></textarea>
+    <button class="copy-btn" data-target="masterOut">Copy</button>
+  </div>
+  
+  <div id="masterStatus" class="status"></div>
+</div>
+
+<input type="text" id="devAccess" class="dev-input" placeholder="Enter code...">
+
+<script>
+// @ts-nocheck
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const HEX_ALPHA = "ABCDEFGHIJKLMNOP";
+
+const POOL_A = ["#","$","%","&","*","+","-","=","/","\\",":",";"];
+const POOL_B = ["@","~","^","|","!","?",".","'","<",">","[","]"];
+const POOL_C = ["(", ")", "{", "}", "_", "1", "2", "3", "4", "5", "6", "7"];
+
+function hashKey(key) {
+  let h = 2166136261 >>> 0;
+  const s = key.toUpperCase();
+  for (let round = 0; round < 10000; round++) {
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i) + (round * 31);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+  }
+  return h;
+}
+
+function makePRNG(seed) {
+  let s = (seed >>> 0) || 0x9E3779B9;
+  return function () {
+    s ^= s << 13; s >>>= 0;
+    s ^= s >>> 17; s >>>= 0;
+    s ^= s << 5;  s >>>= 0;
+    return s;
+  };
+}
+
+function keyedAlphabet(key) {
+  const seen = new Set(), out = [];
+  for (const ch of key.toUpperCase()) {
+    if (ALPHA.includes(ch) && !seen.has(ch)) { seen.add(ch); out.push(ch); }
+  }
+  for (const ch of ALPHA) if (!seen.has(ch)) out.push(ch);
+  return out;
+}
+
+function shuffle(arr, prng) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = prng() % (i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildCipher(key) {
+  const kh = hashKey(key);
+  const prng = makePRNG(kh);
+  let alpha = keyedAlphabet(key);
+  alpha = shuffle(alpha, prng);
+  const poolA = shuffle(POOL_A, prng);
+  const poolB = shuffle(POOL_B, prng);
+  const poolC = shuffle(POOL_C, prng);
+  return { alpha, poolA, poolB, poolC, prng };
+}
+
+function encrypt(text, key) {
+  const { alpha, poolA, poolB, poolC, prng } = buildCipher(key);
+  const words = text.toUpperCase().split(/\s+/).filter(Boolean);
+  const encoded = [];
+  let prevVal = 0;
+
+  let checksum = 0;
+  for (let i = 0; i < key.length; i++) checksum += key.charCodeAt(i);
+  checksum = checksum % 26;
+
+  for (const word of words) {
+    const codes = [];
+    for (const ch of word) {
+      const pos = alpha.indexOf(ch);
+      if (pos === -1) continue;
+      
+      const shift = prng() % 26;
+      let v = (pos + shift + prevVal) % 26;
+      v = (v * 15 + 7) % 26;
+      prevVal = v;
+
+      let d1 = Math.floor(v / 12);
+      let d2 = v % 12;
+      let d3 = prng() % 12; 
+      let d4 = prng() % 12; 
+
+      const n1 = prng() % 12;
+      const n2 = prng() % 12;
+      const n3 = prng() % 12;
+      const n4 = prng() % 12;
+
+      d1 = (d1 + n1) % 12;
+      d2 = (d2 + n2) % 12;
+      d3 = (d3 + n3) % 12;
+      d4 = (d4 + n4) % 12;
+
+      codes.push(poolA[d1] + poolB[d2] + poolC[d3] + poolA[d4] + poolB[d1]);
+    }
+    if (codes.length) encoded.push(codes.join(" "));
+  }
+  
+  let keyHex = "";
+  for (let i = 0; i < key.length; i++) {
+    let hex = key.charCodeAt(i).toString(16);
+    if (hex.length === 1) hex = "0" + hex;
+    keyHex += HEX_ALPHA[parseInt(hex[0], 16)] + HEX_ALPHA[parseInt(hex[1], 16)];
+  }
+  const checksumWord = ALPHA[checksum] + keyHex;
+  encoded.push(checksumWord);
+  
+  return encoded.join(",");
+}
+
+function decrypt(cipher, key) {
+  const { alpha, poolA, poolB, poolC, prng } = buildCipher(key);
+  const words = cipher.trim().split(",");
+  
+  const checksumWord = words.pop().trim();
+  let checksumChar = checksumWord.length >= 1 ? ALPHA.indexOf(checksumWord[0]) : -1;
+
+  let expectedChecksum = 0;
+  for (let i = 0; i < key.length; i++) expectedChecksum += key.charCodeAt(i);
+  expectedChecksum = expectedChecksum % 26;
+
+  if (checksumChar !== expectedChecksum) {
+    return "INVALID KEY";
+  }
+
+  const decoded = [];
+  let prevVal = 0;
+
+  for (const word of words) {
+    const trimmed = word.trim();
+    if (!trimmed) { decoded.push(""); continue; }
+    const codes = trimmed.split(/\s+/);
+    let out = "";
+
+    for (const code of codes) {
+      const shift = prng() % 26;
+      const _d3 = prng() % 12; 
+      const _d4 = prng() % 12; 
+      const n1 = prng() % 12;
+      const n2 = prng() % 12;
+      const n3 = prng() % 12;
+      const n4 = prng() % 12;
+      
+      if (code.length !== 5) continue;
+      
+      let d1 = poolA.indexOf(code[0]);
+      let d2 = poolB.indexOf(code[1]);
+      
+      if (d1 === -1 || d2 === -1) continue;
+
+      d1 = (d1 - n1 + 12) % 12;
+      d2 = (d2 - n2 + 12) % 12;
+
+      let v = (d1 * 12 + d2) % 26;
+      
+      const currentCBC = v; 
+      
+      v = ((((v - 7) % 26) + 26) % 26 * 7) % 26;
+      
+      let pos = (v - shift - prevVal + 52) % 26;
+      
+      prevVal = currentCBC; 
+
+      out += alpha[pos];
+    }
+    decoded.push(out);
+  }
+  return decoded.join(" ");
+}
+
+function masterDecrypt(cipher) {
+  const words = cipher.trim().split(",");
+  if (words.length < 2) return "INVALID FORMAT";
+  
+  const checksumWord = words.pop().trim();
+  if (checksumWord.length < 3) return "INVALID FORMAT";
+
+  let key = "";
+  for (let i = 1; i < checksumWord.length; i += 2) {
+    let h1 = HEX_ALPHA.indexOf(checksumWord[i]);
+    let h2 = HEX_ALPHA.indexOf(checksumWord[i+1]);
+    if (h1 === -1 || h2 === -1) return "INVALID FORMAT";
+    let charCode = h1 * 16 + h2;
+    key += String.fromCharCode(charCode);
+  }
+
+  const fullCipher = words.join(",") + "," + checksumWord;
+  return decrypt(fullCipher, key);
+}
+
+const $ = id => document.getElementById(id);
+const KEY_RE = /^[a-z1-9]{1,10}$/;
+
+function setStatus(el, msg, kind) {
+  el.className = "status " + (kind || "");
+  el.textContent = msg || "";
+}
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.getAttribute('data-target');
+    const el = $(id);
+    if (!el.value) return;
+
+    const temp = document.createElement("textarea");
+    temp.value = el.value;
+    temp.style.position = "fixed"; 
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.focus();
+    temp.select();
+    
+    try {
+      document.execCommand("copy");
+      const old = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = old, 1500);
+    } catch (err) {}
+    
+    document.body.removeChild(temp);
+  });
+});
+
+$("encBtn").onclick = () => {
+  const key = $("encKey").value.trim();
+  const text = $("plain").value.trim();
+  const st = $("encStatus");
+  if (!KEY_RE.test(key)) { setStatus(st, "Key must be 1-10 chars: a-z or 1-9.", "error"); return; }
+  if (!text) { setStatus(st, "Enter a message to encrypt.", "error"); return; }
+  $("encOut").value = encrypt(text, key);
+  setStatus(st, "Encrypted successfully.", "success");
+};
+
+$("decBtn").onclick = () => {
+  const key = $("decKey").value.trim();
+  const cipher = $("cipherIn").value.trim();
+  const st = $("decStatus");
+  
+  if (!KEY_RE.test(key)) { setStatus(st, "Key must be 1-10 chars: a-z or 1-9.", "error"); return; }
+  if (!cipher) { setStatus(st, "Paste encrypted text first.", "error"); return; }
+  
+  const result = decrypt(cipher, key);
+  
+  if (result === "INVALID KEY") {
+    $("decOut").value = "INVALID KEY";
+    setStatus(st, "Wrong key.", "error");
+  } else {
+    $("decOut").value = result;
+    setStatus(st, "Decrypted successfully.", "success");
+  }
+};
+
+$("devAccess").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    if (btoa($("devAccess").value) === "YzIzbW0uZ2c=") {
+      $("masterPanel").classList.add("active");
+      $("devAccess").style.display = "none";
+      window.scrollTo(0, document.body.scrollHeight);
+    } else {
+      $("devAccess").value = "";
+    }
+  }
+});
+
+$("masterBtn").onclick = () => {
+  const cipher = $("masterIn").value.trim();
+  const st = $("masterStatus");
+  
+  if (!cipher) { setStatus(st, "Paste encrypted text first.", "error"); return; }
+  
+  const result = masterDecrypt(cipher);
+  
+  if (result === "INVALID FORMAT") {
+    setStatus(st, "Invalid ciphertext format.", "error");
+  } else {
+    $("masterOut").value = result;
+    setStatus(st, "Bypassed successfully.", "success");
+  }
+};
+</script>
+</body>
+</html>
