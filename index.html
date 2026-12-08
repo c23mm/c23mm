@@ -6,120 +6,326 @@
 <title>c23mm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <style>
   /* @ts-ignore */
   :root {
     --bg: #050508;
-    --panel: rgba(20, 20, 30, 0.6);
-    --border: rgba(255, 255, 255, 0.08);
-    --text: #e2e2eb;
-    --muted: #7a7a92;
-    --accent: #6b4cff;
-    --accent-hover: #8a73ff;
-    --ok: #00d284;
-    --err: #ff4d4d;
+    --panel-bg: rgba(18, 18, 24, 0.6);
+    --panel-border: rgba(139, 92, 246, 0.15);
+    --text: #f4f4f5;
+    --text-muted: #8b8b9a;
+    --accent: #8b5cf6;
+    --accent-glow: rgba(139, 92, 246, 0.4);
+    --success: #10b981;
+    --error: #ef4444;
+    --input-bg: rgba(0, 0, 0, 0.4);
   }
+
   * { box-sizing: border-box; }
+  
   body {
-    margin: 0; min-height: 100vh;
+    margin: 0; 
+    min-height: 100vh;
     background-color: var(--bg);
     background-image: 
-      radial-gradient(circle at 15% 50%, rgba(107, 76, 255, 0.15), transparent 30%),
-      radial-gradient(circle at 85% 30%, rgba(0, 210, 132, 0.1), transparent 30%);
-    color: var(--text); font-family: 'Outfit', sans-serif;
-    padding: 40px 20px; display: flex; flex-direction: column; align-items: center;
+      linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text); 
+    font-family: 'Inter', sans-serif;
+    padding: 40px 20px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    overflow-x: hidden;
   }
+
+  .ambient-glow {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    animation: float 25s infinite ease-in-out alternate;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: #4c1d95;
+    top: -200px; left: -200px;
+  }
+  .orb-2 {
+    width: 500px; height: 500px;
+    background: #0f766e;
+    bottom: 0; right: -150px;
+    animation-delay: -12s;
+  }
+
+  @keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, 60px) scale(1.15); }
+  }
+
   h1 {
-    margin: 0 0 40px; font-size: 3.5rem; font-weight: 800; letter-spacing: 3px;
-    background: linear-gradient(to right, #fff, #a590ff);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 20px rgba(107, 76, 255, 0.4));
+    margin: 0 0 40px; 
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3.5rem; 
+    font-weight: 700; 
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    -webkit-text-fill-color: transparent;
+    animation: shine 5s linear infinite;
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
   }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
   .columns {
-    display: flex; gap: 40px; width: 100%; max-width: 1000px;
+    display: flex; 
+    gap: 32px; 
+    width: 100%; 
+    max-width: 1000px;
     margin-bottom: 40px;
+    z-index: 1;
   }
+
   @media (max-width: 768px) {
-    .columns { flex-direction: column; gap: 50px; }
+    .columns { flex-direction: column; gap: 32px; }
     h1 { font-size: 2.5rem; }
   }
-  .col {
-    flex: 1; display: flex; flex-direction: column; gap: 18px; min-width: 0;
-    background: var(--panel); padding: 28px; border-radius: 20px;
-    border: 1px solid var(--border);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
-  }
-  textarea, input {
-    width: 100%; background: rgba(0, 0, 0, 0.4); color: var(--text);
-    border: 1px solid var(--border); border-radius: 12px; padding: 16px;
-    font-family: 'Fira Code', monospace; font-size: 0.95rem;
-    resize: vertical; outline: none; transition: all 0.3s ease;
-  }
-  textarea { min-height: 130px; }
-  textarea:focus, input:focus {
-    border-color: var(--accent); 
-    box-shadow: 0 0 0 4px rgba(107, 76, 255, 0.15);
-    background: rgba(0, 0, 0, 0.6);
-  }
-  textarea[readonly] { color: #a8a8c0; background: rgba(0, 0, 0, 0.2); }
-  
-  .input-group { position: relative; }
-  button.action-btn {
-    width: 100%; padding: 16px; border: none; border-radius: 12px;
-    font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 600;
-    cursor: pointer; color: #fff; background: linear-gradient(135deg, #6b4cff, #4c2aff);
-    transition: all 0.3s; box-shadow: 0 4px 15px rgba(107, 76, 255, 0.4);
-    letter-spacing: 0.5px;
-  }
-  button.action-btn:hover { 
-    background: linear-gradient(135deg, #8a73ff, #6b4cff);
-    transform: translateY(-2px); box-shadow: 0 8px 25px rgba(107, 76, 255, 0.6);
-  }
-  button.action-btn:active { transform: translateY(1px); }
-  
-  .copy-btn {
-    position: absolute; top: 12px; right: 12px;
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-    color: #aaa; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem;
-    cursor: pointer; transition: 0.2s; font-family: 'Outfit', sans-serif;
-    text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
-  }
-  .copy-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
 
-  .status { font-size: 0.85rem; font-weight: 500; min-height: 1.2em; text-align: center; }
-  .status.error { color: var(--err); }
-  .status.success { color: var(--ok); }
-  
+  .col {
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px; 
+    min-width: 0;
+    background: var(--panel-bg); 
+    padding: 32px; 
+    border-radius: 24px;
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(24px); 
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 
+      0 20px 40px -10px rgba(0,0,0,0.7), 
+      inset 0 1px 0 rgba(255,255,255,0.05),
+      inset 0 0 20px rgba(139, 92, 246, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .col:hover {
+    box-shadow: 
+      0 25px 50px -10px rgba(0,0,0,0.8), 
+      inset 0 1px 0 rgba(255,255,255,0.1),
+      inset 0 0 30px rgba(139, 92, 246, 0.1);
+  }
+
+  textarea, input {
+    width: 100%; 
+    background: var(--input-bg); 
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.05); 
+    border-radius: 16px; 
+    padding: 16px;
+    font-family: 'Fira Code', monospace; 
+    font-size: 0.95rem;
+    resize: vertical; 
+    outline: none; 
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  textarea { min-height: 140px; }
+
+  textarea:focus, input:focus {
+    border-color: rgba(139, 92, 246, 0.6); 
+    box-shadow: 
+      0 0 0 4px var(--accent-glow),
+      inset 0 4px 10px rgba(0,0,0,0.3);
+    background: rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
+  }
+
+  textarea[readonly] { 
+    color: #a1a1aa; 
+    background: rgba(0, 0, 0, 0.15); 
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .input-group { position: relative; }
+
+  button.action-btn {
+    width: 100%; 
+    padding: 18px; 
+    border: none; 
+    border-radius: 16px;
+    font-family: 'Inter', sans-serif; 
+    font-size: 1rem; 
+    font-weight: 600;
+    cursor: pointer; 
+    color: #fff; 
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  button.action-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+  }
+
+  button.action-btn:hover::after {
+    left: 100%;
+  }
+
+  button.action-btn:hover { 
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    transform: translateY(-2px); 
+    box-shadow: 0 12px 25px rgba(124, 58, 237, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  button.action-btn:active { 
+    transform: translateY(2px); 
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.4), inset 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .copy-btn {
+    position: absolute; 
+    top: 14px; 
+    right: 14px;
+    background: rgba(255,255,255,0.05); 
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #d4d4d8; 
+    padding: 6px 12px; 
+    border-radius: 8px; 
+    font-size: 0.75rem;
+    cursor: pointer; 
+    transition: 0.2s; 
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+  }
+
+  .copy-btn:hover { 
+    background: rgba(255,255,255,0.15); 
+    color: #fff; 
+    border-color: rgba(255,255,255,0.3);
+  }
+
+  .status { 
+    font-size: 0.85rem; 
+    font-weight: 500; 
+    min-height: 1.2em; 
+    text-align: center; 
+    transition: color 0.3s;
+  }
+
+  .status.error { color: var(--error); }
+  .status.success { color: var(--success); }
+
   .howto {
-    font-size: 0.85rem; color: var(--muted); line-height: 1.7;
-    white-space: pre-line; margin-top: 10px; padding-top: 20px;
-    border-top: 1px solid var(--border);
+    font-size: 0.85rem; 
+    color: var(--text-muted); 
+    line-height: 1.6;
+    white-space: pre-line; 
+    margin-top: 8px; 
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   .dev-panel {
     display: none;
-    width: 100%; max-width: 600px;
-    background: rgba(20, 20, 30, 0.8);
+    width: 100%; 
+    max-width: 600px;
+    background: rgba(15, 15, 20, 0.9);
     border: 1px solid var(--accent);
-    box-shadow: 0 0 20px rgba(107, 76, 255, 0.2);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
+    margin-bottom: 20px;
+    z-index: 10;
   }
+
   .dev-panel.active {
     display: flex;
+    animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .dev-input {
-    width: 100%; max-width: 300px; margin-top: 50px;
-    background: transparent; border: 1px dashed var(--border);
-    color: transparent; text-align: center; font-size: 0.8rem;
-    padding: 10px;
+    width: 100%; 
+    max-width: 300px; 
+    margin-top: 20px;
+    background: transparent; 
+    border: 1px dashed var(--panel-border);
+    color: transparent; 
+    text-align: center; 
+    font-size: 0.8rem;
+    padding: 12px;
+    border-radius: 12px;
+    transition: all 0.3s;
   }
+
   .dev-input:focus {
-    color: var(--text); border-color: var(--accent);
+    color: var(--text); 
+    border-color: var(--accent);
+    background: rgba(0,0,0,0.3);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+  }
+
+  .stirner-container {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stirner-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1) sepia(1) hue-rotate(220deg) saturate(6) contrast(1.2);
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .stirner-img:hover {
+    opacity: 1;
+    transform: scale(1.03);
   }
 </style>
 </head>
 <body>
+
+<div class="ambient-glow">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
 
 <h1>c23mm</h1>
 
@@ -173,14 +379,19 @@
 
 <input type="text" id="devAccess" class="dev-input" placeholder="Enter code...">
 
+<div class="stirner-container">
+  <img src="stirner.png" alt="" class="stirner-img">
+</div>
+
 <script>
 // @ts-nocheck
-const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const HEX_ALPHA = "ABCDEFGHIJKLMNOP";
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?;:'\"-()[]{}@#$%&*+=/<>_|";
+const N = ALPHA.length;
 
 const POOL_A = ["#","$","%","&","*","+","-","=","/","\\",":",";"];
 const POOL_B = ["@","~","^","|","!","?",".","'","<",">","[","]"];
 const POOL_C = ["(", ")", "{", "}", "_", "1", "2", "3", "4", "5", "6", "7"];
+const HEX_SYMBOLS = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", "=", "+", "[", "]"];
 
 function hashKey(key) {
   let h = 2166136261 >>> 0;
@@ -241,7 +452,7 @@ function encrypt(text, key) {
 
   let checksum = 0;
   for (let i = 0; i < key.length; i++) checksum += key.charCodeAt(i);
-  checksum = checksum % 26;
+  checksum = checksum % N;
 
   for (const word of words) {
     const codes = [];
@@ -249,9 +460,9 @@ function encrypt(text, key) {
       const pos = alpha.indexOf(ch);
       if (pos === -1) continue;
       
-      const shift = prng() % 26;
-      let v = (pos + shift + prevVal) % 26;
-      v = (v * 15 + 7) % 26;
+      const shift = prng() % N;
+      let v = (pos + shift + prevVal) % N;
+      v = (v * 15 + 7) % N;
       prevVal = v;
 
       let d1 = Math.floor(v / 12);
@@ -276,26 +487,48 @@ function encrypt(text, key) {
   
   let keyHex = "";
   for (let i = 0; i < key.length; i++) {
-    let hex = key.charCodeAt(i).toString(16);
+    let hex = key.charCodeAt(i).toString(16).toUpperCase();
     if (hex.length === 1) hex = "0" + hex;
-    keyHex += HEX_ALPHA[parseInt(hex[0], 16)] + HEX_ALPHA[parseInt(hex[1], 16)];
+    keyHex += hex;
   }
-  const checksumWord = ALPHA[checksum] + keyHex;
-  encoded.push(checksumWord);
   
-  return encoded.join(",");
+  const tailString = ALPHA[checksum] + keyHex;
+  const tailBlocks = [];
+  for (const ch of tailString) {
+    const charCode = ch.charCodeAt(0);
+    let h1 = Math.floor(charCode / 16);
+    let h2 = charCode % 16;
+    let n1 = Math.floor(Math.random() * 16);
+    let n2 = Math.floor(Math.random() * 16);
+    let n3 = Math.floor(Math.random() * 16);
+    tailBlocks.push(HEX_SYMBOLS[h1] + HEX_SYMBOLS[h2] + HEX_SYMBOLS[n1] + HEX_SYMBOLS[n2] + HEX_SYMBOLS[n3]);
+  }
+  encoded.push(tailBlocks.join(" "));
+  
+  return encoded.join(" , ");
 }
 
 function decrypt(cipher, key) {
   const { alpha, poolA, poolB, poolC, prng } = buildCipher(key);
-  const words = cipher.trim().split(",");
+  const words = cipher.trim().split(" , ");
   
-  const checksumWord = words.pop().trim();
-  let checksumChar = checksumWord.length >= 1 ? ALPHA.indexOf(checksumWord[0]) : -1;
+  const tailWord = words.pop().trim();
+  let tailString = "";
+  const tailBlocks = tailWord.split(/\s+/);
+  for (const block of tailBlocks) {
+    if (block.length !== 5) continue;
+    let s1 = HEX_SYMBOLS.indexOf(block[0]);
+    let s2 = HEX_SYMBOLS.indexOf(block[1]);
+    if (s1 === -1 || s2 === -1) continue;
+    let charCode = s1 * 16 + s2;
+    tailString += String.fromCharCode(charCode);
+  }
+  
+  let checksumChar = tailString.length >= 1 ? ALPHA.indexOf(tailString[0]) : -1;
 
   let expectedChecksum = 0;
   for (let i = 0; i < key.length; i++) expectedChecksum += key.charCodeAt(i);
-  expectedChecksum = expectedChecksum % 26;
+  expectedChecksum = expectedChecksum % N;
 
   if (checksumChar !== expectedChecksum) {
     return "INVALID KEY";
@@ -311,7 +544,7 @@ function decrypt(cipher, key) {
     let out = "";
 
     for (const code of codes) {
-      const shift = prng() % 26;
+      const shift = prng() % N;
       const _d3 = prng() % 12; 
       const _d4 = prng() % 12; 
       const n1 = prng() % 12;
@@ -329,13 +562,13 @@ function decrypt(cipher, key) {
       d1 = (d1 - n1 + 12) % 12;
       d2 = (d2 - n2 + 12) % 12;
 
-      let v = (d1 * 12 + d2) % 26;
+      let v = (d1 * 12 + d2) % N;
       
       const currentCBC = v; 
       
-      v = ((((v - 7) % 26) + 26) % 26 * 7) % 26;
+      v = ((((v - 7) % N) + N) % N * 47) % N;
       
-      let pos = (v - shift - prevVal + 52) % 26;
+      let pos = (v - shift - prevVal + (2 * N)) % N;
       
       prevVal = currentCBC; 
 
@@ -347,22 +580,32 @@ function decrypt(cipher, key) {
 }
 
 function masterDecrypt(cipher) {
-  const words = cipher.trim().split(",");
+  const words = cipher.trim().split(" , ");
   if (words.length < 2) return "INVALID FORMAT";
   
-  const checksumWord = words.pop().trim();
-  if (checksumWord.length < 3) return "INVALID FORMAT";
-
+  const tailWord = words.pop().trim();
+  const tailBlocks = tailWord.split(/\s+/);
+  
+  let tailString = "";
+  for (const block of tailBlocks) {
+    if (block.length !== 5) continue;
+    let s1 = HEX_SYMBOLS.indexOf(block[0]);
+    let s2 = HEX_SYMBOLS.indexOf(block[1]);
+    if (s1 === -1 || s2 === -1) return "INVALID FORMAT";
+    let charCode = s1 * 16 + s2;
+    tailString += String.fromCharCode(charCode);
+  }
+  
+  if (tailString.length < 3) return "INVALID FORMAT";
+  
+  let keyHex = tailString.substring(1);
   let key = "";
-  for (let i = 1; i < checksumWord.length; i += 2) {
-    let h1 = HEX_ALPHA.indexOf(checksumWord[i]);
-    let h2 = HEX_ALPHA.indexOf(checksumWord[i+1]);
-    if (h1 === -1 || h2 === -1) return "INVALID FORMAT";
-    let charCode = h1 * 16 + h2;
+  for (let i = 0; i < keyHex.length; i += 2) {
+    let charCode = parseInt(keyHex.substring(i, i+2), 16);
     key += String.fromCharCode(charCode);
   }
-
-  const fullCipher = words.join(",") + "," + checksumWord;
+  
+  const fullCipher = words.join(" , ") + " , " + tailWord;
   return decrypt(fullCipher, key);
 }
 
@@ -457,4 +700,4 @@ $("masterBtn").onclick = () => {
 };
 </script>
 </body>
-</html>
+  </html>
