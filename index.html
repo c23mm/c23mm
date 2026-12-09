@@ -8,10 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* @ts-ignore */
   :root {
     --bg: #050508;
-    --panel-bg: rgba(18, 18, 24, 0.6);
+    --panel-bg: rgba(18, 18, 24, 0.75);
     --panel-border: rgba(139, 92, 246, 0.15);
     --text: #f4f4f5;
     --text-muted: #8b8b9a;
@@ -28,365 +27,552 @@
     margin: 0; 
     min-height: 100vh;
     background-color: var(--bg);
-    background-image: 
-      linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
     color: var(--text); 
     font-family: 'Inter', sans-serif;
-    padding: 40px 20px; 
-    display: flex; 
-    flex-direction: column; 
-    align-items: center;
     overflow-x: hidden;
   }
 
-  .ambient-glow {
+  .bg-layer {
     position: fixed;
     top: 0; left: 0; width: 100vw; height: 100vh;
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
+    background: #050508;
   }
+
   .orb {
     position: absolute;
     border-radius: 50%;
     filter: blur(120px);
-    opacity: 0.35;
+    opacity: 0.4;
     animation: float 25s infinite ease-in-out alternate;
   }
-  .orb-1 {
-    width: 600px; height: 600px;
-    background: #4c1d95;
-    top: -200px; left: -200px;
-  }
-  .orb-2 {
-    width: 500px; height: 500px;
-    background: #0f766e;
-    bottom: 0; right: -150px;
-    animation-delay: -12s;
-  }
+  .orb-1 { width: 600px; height: 600px; background: #4c1d95; top: -200px; left: -200px; }
+  .orb-2 { width: 500px; height: 500px; background: #0f766e; bottom: 0; right: -150px; animation-delay: -12s; }
 
   @keyframes float {
     0% { transform: translate(0, 0) scale(1); }
     100% { transform: translate(60px, 60px) scale(1.15); }
   }
 
-  h1 {
-    margin: 0 0 40px; 
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 3.5rem; 
-    font-weight: 700; 
-    letter-spacing: -2px;
-    background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #ffffff 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text; 
-    background-clip: text; 
-    -webkit-text-fill-color: transparent;
-    animation: shine 5s linear infinite;
-    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
-  }
-
-  @keyframes shine {
-    to { background-position: 200% center; }
-  }
-
-  .columns {
-    display: flex; 
-    gap: 32px; 
-    width: 100%; 
-    max-width: 1000px;
-    margin-bottom: 40px;
-    z-index: 1;
-  }
-
-  @media (max-width: 768px) {
-    .columns { flex-direction: column; gap: 32px; }
-    h1 { font-size: 2.5rem; }
-  }
-
-  .col {
-    flex: 1; 
-    display: flex; 
-    flex-direction: column; 
-    gap: 20px; 
-    min-width: 0;
-    background: var(--panel-bg); 
-    padding: 32px; 
-    border-radius: 24px;
-    border: 1px solid var(--panel-border);
-    backdrop-filter: blur(24px); 
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: 
-      0 20px 40px -10px rgba(0,0,0,0.7), 
-      inset 0 1px 0 rgba(255,255,255,0.05),
-      inset 0 0 20px rgba(139, 92, 246, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .col:hover {
-    box-shadow: 
-      0 25px 50px -10px rgba(0,0,0,0.8), 
-      inset 0 1px 0 rgba(255,255,255,0.1),
-      inset 0 0 30px rgba(139, 92, 246, 0.1);
-  }
-
-  textarea, input {
-    width: 100%; 
-    background: var(--input-bg); 
-    color: var(--text);
-    border: 1px solid rgba(255,255,255,0.05); 
-    border-radius: 16px; 
-    padding: 16px;
-    font-family: 'Fira Code', monospace; 
-    font-size: 0.95rem;
-    resize: vertical; 
-    outline: none; 
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: inset 0 4px 10px rgba(0,0,0,0.3);
-  }
-
-  textarea { min-height: 140px; }
-
-  textarea:focus, input:focus {
-    border-color: rgba(139, 92, 246, 0.6); 
-    box-shadow: 
-      0 0 0 4px var(--accent-glow),
-      inset 0 4px 10px rgba(0,0,0,0.3);
-    background: rgba(0, 0, 0, 0.6);
-    transform: translateY(-2px);
-  }
-
-  textarea[readonly] { 
-    color: #a1a1aa; 
-    background: rgba(0, 0, 0, 0.15); 
-    border-color: transparent;
-    box-shadow: none;
-  }
-
-  .input-group { position: relative; }
-
-  button.action-btn {
-    width: 100%; 
-    padding: 18px; 
-    border: none; 
-    border-radius: 16px;
-    font-family: 'Inter', sans-serif; 
-    font-size: 1rem; 
-    font-weight: 600;
-    cursor: pointer; 
-    color: #fff; 
-    background: linear-gradient(135deg, #7c3aed, #5b21b6);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
-    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
-    position: relative;
-    overflow: hidden;
-  }
-
-  button.action-btn::after {
-    content: '';
+  .symbol-wall {
     position: absolute;
-    top: 0; left: -100%; width: 50%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: 0.5s;
-  }
-
-  button.action-btn:hover::after {
-    left: 100%;
-  }
-
-  button.action-btn:hover { 
-    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-    transform: translateY(-2px); 
-    box-shadow: 0 12px 25px rgba(124, 58, 237, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
-  }
-
-  button.action-btn:active { 
-    transform: translateY(2px); 
-    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.4), inset 0 2px 4px rgba(0,0,0,0.3);
-  }
-
-  .copy-btn {
-    position: absolute; 
-    top: 14px; 
-    right: 14px;
-    background: rgba(255,255,255,0.05); 
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #d4d4d8; 
-    padding: 6px 12px; 
-    border-radius: 8px; 
-    font-size: 0.75rem;
-    cursor: pointer; 
-    transition: 0.2s; 
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    backdrop-filter: blur(10px);
-  }
-
-  .copy-btn:hover { 
-    background: rgba(255,255,255,0.15); 
-    color: #fff; 
-    border-color: rgba(255,255,255,0.3);
-  }
-
-  .status { 
-    font-size: 0.85rem; 
-    font-weight: 500; 
-    min-height: 1.2em; 
-    text-align: center; 
-    transition: color 0.3s;
-  }
-
-  .status.error { color: var(--error); }
-  .status.success { color: var(--success); }
-
-  .howto {
-    font-size: 0.85rem; 
-    color: var(--text-muted); 
-    line-height: 1.6;
-    white-space: pre-line; 
-    margin-top: 8px; 
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .dev-panel {
-    display: none;
-    width: 100%; 
-    max-width: 600px;
-    background: rgba(15, 15, 20, 0.9);
-    border: 1px solid var(--accent);
-    box-shadow: 0 0 40px rgba(139, 92, 246, 0.2);
-    margin-bottom: 20px;
-    z-index: 10;
-  }
-
-  .dev-panel.active {
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    transform: rotate(45deg);
+    animation: slideDiagonal 80s linear infinite;
+    mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
+    -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%);
+    opacity: 0.15;
     display: flex;
-    animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-direction: column;
+    gap: 40px;
   }
 
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
+  .symbol-row {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .symbol-row img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    filter: brightness(0) invert(1);
+  }
+
+  @keyframes slideDiagonal {
+    0% { transform: rotate(45deg) translateY(0); }
+    100% { transform: rotate(45deg) translateY(-200px); }
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    height: 70px;
+    background: rgba(5, 5, 8, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 100;
+  }
+
+  .nav-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff 0%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+  }
+
+  .hamburger {
+    font-size: 1.8rem;
+    color: var(--text);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+  }
+
+  .side-menu {
+    position: fixed;
+    top: 0; right: -300px;
+    width: 280px;
+    height: 100vh;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--panel-border);
+    z-index: 200;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 80px 20px 20px;
+  }
+
+  .side-menu.open { right: 0; }
+
+  .side-menu a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 5px;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .side-menu a:hover { background: rgba(139, 92, 246, 0.1); }
+  .side-menu a.hidden { display: none; }
+
+  .overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: 150;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .overlay.open { display: block; opacity: 1; }
+
+  .page {
+    display: none;
+    padding: 100px 20px 40px;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+  }
+  .page.active { display: flex; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .dev-input {
-    width: 100%; 
-    max-width: 300px; 
-    margin-top: 20px;
-    background: transparent; 
-    border: 1px dashed var(--panel-border);
-    color: transparent; 
-    text-align: center; 
-    font-size: 0.8rem;
-    padding: 12px;
-    border-radius: 12px;
-    transition: all 0.3s;
+  .container {
+    width: 100%;
+    max-width: 500px;
+    background: var(--panel-bg);
+    padding: 30px;
+    border-radius: 24px;
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.7);
   }
 
-  .dev-input:focus {
-    color: var(--text); 
-    border-color: var(--accent);
-    background: rgba(0,0,0,0.3);
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+  .container.wide { max-width: 1000px; }
+
+  h2 { margin-top: 0; font-family: 'Space Grotesk', sans-serif; }
+
+  input, textarea {
+    width: 100%;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 15px;
+    font-family: 'Fira Code', monospace;
+    outline: none;
+    transition: border 0.3s;
   }
+
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 120px; resize: vertical; }
+
+  button.action-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    transition: all 0.2s;
+    margin-bottom: 10px;
+  }
+
+  button.action-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4); }
+
+  .status { font-size: 0.9rem; text-align: center; min-height: 1.2em; }
+  .status.error { color: var(--error); }
+  .status.success { color: var(--success); }
+
+  .history-item {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--panel-border);
+    font-size: 0.85rem;
+    word-break: break-all;
+  }
+  .history-item .date { color: var(--text-muted); font-size: 0.75rem; margin-bottom: 5px; display: block; }
+  .history-item strong { color: var(--accent); }
 
   .stirner-container {
     margin-top: 20px;
     width: 100%;
-    max-width: 400px;
+    max-width: 350px;
     display: flex;
     justify-content: center;
     position: relative;
-    z-index: 1;
   }
 
   .stirner-img {
     width: 100%;
     height: auto;
-    object-fit: contain;
-    filter: invert(1) sepia(1) hue-rotate(220deg) saturate(8) drop-shadow(0 0 20px rgba(139, 92, 246, 0.6));
-    opacity: 0.85;
-    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.6));
+    opacity: 0.9;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
   }
 
-  .stirner-img:hover {
-    opacity: 1;
-    transform: scale(1.03);
+  .copy-btn {
+    position: absolute; right: 10px; top: 10px;
+    background: rgba(255,255,255,0.1); border: none; color: #fff;
+    padding: 5px 10px; border-radius: 6px; font-size: 0.7rem; cursor: pointer;
+  }
+  .input-group { position: relative; }
+
+  .profile-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #0f766e);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 2rem; font-weight: 700; margin: 0 auto 20px;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
   }
 </style>
 </head>
 <body>
 
-<div class="ambient-glow">
+<div class="bg-layer">
+  <div class="symbol-wall" id="symbolWall"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 </div>
 
-<h1>c23mm</h1>
+<div class="navbar">
+  <div class="nav-brand" onclick="showPage('home')">c23mm</div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</div>
 
-<div class="columns">
-  <div class="col">
-    <textarea id="plain" placeholder="Enter message to encrypt..."></textarea>
-    <input id="encKey" type="text" maxlength="10" placeholder="Key: 1-10 chars (a-z, 1-9)" autocomplete="off">
-    <button id="encBtn" class="action-btn">Finish</button>
-    
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<div class="side-menu" id="sideMenu">
+  <a onclick="showPage('home')">Home</a>
+  <a id="menuEnc" class="hidden" onclick="showPage('encryption')">Encryption</a>
+  <a id="menuDec" class="hidden" onclick="showPage('decryption')">Decryption</a>
+  <a id="menuHistory" class="hidden" onclick="showPage('history')">History</a>
+  <a id="menuNotes" class="hidden" onclick="showPage('notes')">Notes</a>
+  <a id="menuAccount" class="hidden" onclick="showPage('account')">Account</a>
+  <a onclick="showPage('stirner')">Stirner</a>
+  <a id="menuAuth" onclick="showPage('auth')">Login / Sign Up</a>
+  <a id="menuLogout" class="hidden" onclick="logout()">Log Out</a>
+</div>
+
+<div class="page active" id="page-home">
+  <div class="container" style="text-align: center;">
+    <div class="profile-icon" id="homeProfileIcon" style="display: none;">?</div>
+    <h2 id="welcomeText">Welcome to c23mm</h2>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">A secure, custom encryption platform.</p>
+    <button class="action-btn" id="homeEncBtn" style="display: none;" onclick="showPage('encryption')">Start Encrypting</button>
+    <button class="action-btn" id="homeDecBtn" style="display: none;" onclick="showPage('decryption')">Start Decrypting</button>
+    <button class="action-btn" id="homeLoginBtn" onclick="showPage('auth')">Login / Sign Up</button>
+  </div>
+</div>
+
+<div class="page" id="page-auth">
+  <div class="container">
+    <h2>Account</h2>
+    <input type="email" id="authEmail" placeholder="Email Address">
+    <input type="password" id="authPassword" placeholder="Password">
+    <input type="text" id="authUsername" placeholder="Username (Only for Sign Up)">
+    <button class="action-btn" onclick="login()">Log In</button>
+    <button class="action-btn" style="background: rgba(255,255,255,0.1);" onclick="signup()">Create Account</button>
+    <div id="authStatus" class="status"></div>
+  </div>
+</div>
+
+<div class="page" id="page-encryption">
+  <div class="container">
+    <h2>Encryption</h2>
+    <textarea id="encPlain" placeholder="Message to encrypt..."></textarea>
+    <input type="text" id="encKey" maxlength="10" placeholder="Key (1-10 chars a-z, 1-9)">
+    <button class="action-btn" onclick="doEncrypt()">Finish</button>
     <div class="input-group">
-      <textarea id="encOut" readonly placeholder="Result will appear here..."></textarea>
-      <button class="copy-btn" data-target="encOut">Copy</button>
+      <textarea id="encResult" readonly placeholder="Result..."></textarea>
+      <button class="copy-btn" onclick="copyText('encResult')">Copy</button>
     </div>
-    
     <div id="encStatus" class="status"></div>
-    <div class="howto">How to encrypt:
-1. Input a message
-2. Create a 1-10 character key (a-z, 1-9 only)
-3. Click Finish</div>
   </div>
+</div>
 
-  <div class="col">
-    <textarea id="cipherIn" placeholder="Paste encrypted message here..."></textarea>
-    <input id="decKey" type="text" maxlength="10" placeholder="Enter exact same key" autocomplete="off">
-    <button id="decBtn" class="action-btn">Finish</button>
-    
+<div class="page" id="page-decryption">
+  <div class="container">
+    <h2>Decryption</h2>
+    <textarea id="decCipher" placeholder="Encrypted message..."></textarea>
+    <input type="text" id="decKey" maxlength="10" placeholder="Key (1-10 chars a-z, 1-9)">
+    <button class="action-btn" onclick="doDecrypt()">Finish</button>
     <div class="input-group">
-      <textarea id="decOut" readonly placeholder="Result will appear here..."></textarea>
-      <button class="copy-btn" data-target="decOut">Copy</button>
+      <textarea id="decResult" readonly placeholder="Result..."></textarea>
+      <button class="copy-btn" onclick="copyText('decResult')">Copy</button>
     </div>
-    
     <div id="decStatus" class="status"></div>
-    <div class="howto">How to decrypt:
-1. Paste encrypted message
-2. Input the exact same 1-10 character key
-3. Click Finish</div>
   </div>
 </div>
 
-<div class="col dev-panel" id="masterPanel">
-  <textarea id="masterIn" placeholder="Enter encrypted message to bypass..."></textarea>
-  <button id="masterBtn" class="action-btn">Decrypt</button>
-  
-  <div class="input-group">
-    <textarea id="masterOut" readonly placeholder="Result will appear here..."></textarea>
-    <button class="copy-btn" data-target="masterOut">Copy</button>
+<div class="page" id="page-history">
+  <div class="container wide">
+    <h2>History</h2>
+    <button class="action-btn" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444;" onclick="clearHistory()">Clear History</button>
+    <div id="historyList">Loading...</div>
   </div>
-  
-  <div id="masterStatus" class="status"></div>
 </div>
 
-<input type="text" id="devAccess" class="dev-input" placeholder="Enter code...">
-
-<div class="stirner-container">
-  <img src="stirner2.png" alt="" class="stirner-img">
+<div class="page" id="page-notes">
+  <div class="container">
+    <h2>Notes</h2>
+    <textarea id="notesArea" style="min-height: 400px;" placeholder="Write your private notes here..." oninput="saveNotes()"></textarea>
+    <div id="notesStatus" class="status"></div>
+  </div>
 </div>
 
-<script>
+<div class="page" id="page-account">
+  <div class="container" style="text-align: center;">
+    <div class="profile-icon" id="accProfileIcon">?</div>
+    <h2>Account Settings</h2>
+    <p style="color: var(--text-muted);">Email: <span id="accEmail" style="color: var(--accent);"></span></p>
+    <input type="text" id="accUsername" placeholder="New Username" style="margin-top: 20px;">
+    <button class="action-btn" onclick="changeUsername()">Update Username</button>
+    <div id="accStatus" class="status"></div>
+  </div>
+</div>
+
+<div class="page" id="page-stirner">
+  <div class="container" style="text-align: center;">
+    <h2>Stirner</h2>
+    <div class="stirner-container">
+      <img src="stirner2.png" alt="" class="stirner-img">
+    </div>
+    <input type="text" id="devAccess" placeholder="Enter code..." style="margin-top: 20px; text-align: center;">
+    <div id="masterPanel" style="display: none; margin-top: 20px;">
+      <textarea id="masterIn" placeholder="Enter encrypted message to bypass..."></textarea>
+      <button class="action-btn" onclick="doMasterDecrypt()">Decrypt</button>
+      <div class="input-group">
+        <textarea id="masterOut" readonly placeholder="Result..."></textarea>
+        <button class="copy-btn" onclick="copyText('masterOut')">Copy</button>
+      </div>
+      <div id="masterStatus" class="status"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
 // @ts-nocheck
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, getDocs, collection, query, where, addDoc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDd_piKEzPiYICM6wCeLto2aOFVbJsZ2TQ",
+  authDomain: "c23mm-fde45.firebaseapp.com",
+  projectId: "c23mm-fde45",
+  storageBucket: "c23mm-fde45.firebasestorage.app",
+  messagingSenderId: "1034355300702",
+  appId: "1:1034355300702:web:40d3a181f7a1bb93fc17cf"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const ADMIN_EMAIL = "memoalmarz@gmail.com";
+let currentUser = null;
+let currentUsername = "";
+
+const wall = document.getElementById('symbolWall');
+for (let i = 0; i < 40; i++) {
+  const row = document.createElement('div');
+  row.className = 'symbol-row';
+  for (let j = 0; j < 20; j++) {
+    const img = document.createElement('img');
+    img.src = 'fwa.png';
+    row.appendChild(img);
+  }
+  wall.appendChild(row);
+}
+
+window.toggleMenu = () => {
+  document.getElementById('sideMenu').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+};
+
+window.showPage = (pageId) => {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  toggleMenu();
+  
+  if(pageId === 'history' && currentUser) loadHistory();
+  if(pageId === 'notes' && currentUser) loadNotes();
+  if(pageId === 'account' && currentUser) {
+    document.getElementById('accEmail').innerText = currentUser.email;
+    document.getElementById('accUsername').value = currentUsername;
+  }
+};
+
+window.copyText = (id) => {
+  const el = document.getElementById(id);
+  if(!el.value) return;
+  el.select();
+  navigator.clipboard.writeText(el.value);
+  const btn = event.target;
+  const old = btn.innerText;
+  btn.innerText = "Copied!";
+  setTimeout(() => btn.innerText = old, 1500);
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    if(userDoc.exists()) currentUsername = userDoc.data().username;
+    
+    const initial = currentUsername.charAt(0).toUpperCase() || "?";
+    document.getElementById('homeProfileIcon').style.display = "flex";
+    document.getElementById('homeProfileIcon').innerText = initial;
+    document.getElementById('accProfileIcon').innerText = initial;
+    document.getElementById('welcomeText').innerText = "Welcome back, " + currentUsername;
+    
+    document.getElementById('menuAuth').classList.add('hidden');
+    document.getElementById('menuLogout').classList.remove('hidden');
+    document.getElementById('menuEnc').classList.remove('hidden');
+    document.getElementById('menuDec').classList.remove('hidden');
+    document.getElementById('menuHistory').classList.remove('hidden');
+    document.getElementById('menuNotes').classList.remove('hidden');
+    document.getElementById('menuAccount').classList.remove('hidden');
+    
+    document.getElementById('homeEncBtn').style.display = "block";
+    document.getElementById('homeDecBtn').style.display = "block";
+    document.getElementById('homeLoginBtn').style.display = "none";
+  } else {
+    currentUser = null;
+    currentUsername = "";
+    document.getElementById('homeProfileIcon').style.display = "none";
+    document.getElementById('welcomeText').innerText = "Welcome to c23mm";
+    
+    document.getElementById('menuAuth').classList.remove('hidden');
+    document.getElementById('menuLogout').classList.add('hidden');
+    document.getElementById('menuEnc').classList.add('hidden');
+    document.getElementById('menuDec').classList.add('hidden');
+    document.getElementById('menuHistory').classList.add('hidden');
+    document.getElementById('menuNotes').classList.add('hidden');
+    document.getElementById('menuAccount').classList.add('hidden');
+    
+    document.getElementById('homeEncBtn').style.display = "none";
+    document.getElementById('homeDecBtn').style.display = "none";
+    document.getElementById('homeLoginBtn').style.display = "block";
+    showPage('home');
+  }
+});
+
+window.signup = async () => {
+  const email = document.getElementById('authEmail').value;
+  const pass = document.getElementById('authPassword').value;
+  const user = document.getElementById('authUsername').value.toLowerCase().trim();
+  const st = document.getElementById('authStatus');
+  
+  if(!email || !pass || !user) { st.innerText = "Fill all fields"; st.className = "status error"; return; }
+  
+  const usernameDoc = await getDoc(doc(db, "usernames", user));
+  if(usernameDoc.exists()) { st.innerText = "Username taken"; st.className = "status error"; return; }
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await setDoc(doc(db, "users", cred.user.uid), { email: email, username: user });
+    await setDoc(doc(db, "usernames", user), { uid: cred.user.uid });
+    st.innerText = "Account created!"; st.className = "status success";
+    showPage('home');
+  } catch(e) { st.innerText = e.message; st.className = "status error"; }
+};
+
+window.login = async () => {
+  const email = document.getElementById('authEmail').value;
+  const pass = document.getElementById('authPassword').value;
+  const st = document.getElementById('authStatus');
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    st.innerText = "Logged in!"; st.className = "status success";
+    showPage('home');
+  } catch(e) { st.innerText = "Invalid email or password"; st.className = "status error"; }
+};
+
+window.logout = async () => {
+  await signOut(auth);
+  showPage('home');
+};
+
+window.changeUsername = async () => {
+  const newUser = document.getElementById('accUsername').value.toLowerCase().trim();
+  const st = document.getElementById('accStatus');
+  if(!newUser || newUser === currentUsername) return;
+
+  const usernameDoc = await getDoc(doc(db, "usernames", newUser));
+  if(usernameDoc.exists()) { st.innerText = "Username taken"; st.className = "status error"; return; }
+
+  try {
+    await deleteDoc(doc(db, "usernames", currentUsername));
+    await setDoc(doc(db, "usernames", newUser), { uid: currentUser.uid });
+    await updateDoc(doc(db, "users", currentUser.uid), { username: newUser });
+    currentUsername = newUser;
+    const initial = currentUsername.charAt(0).toUpperCase();
+    document.getElementById('homeProfileIcon').innerText = initial;
+    document.getElementById('accProfileIcon').innerText = initial;
+    document.getElementById('welcomeText').innerText = "Welcome back, " + currentUsername;
+    st.innerText = "Username updated!"; st.className = "status success";
+  } catch(e) { st.innerText = e.message; st.className = "status error"; }
+};
+
 const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?;:'\"-()[]{}@#$%&*+=/<>_|";
 const N = ALPHA.length;
-
 const POOL_A = ["#","$","%","&","*","+","-","=","/","\\",":",";"];
 const POOL_B = ["@","~","^","|","!","?",".","'","<",">","[","]"];
 const POOL_C = ["(", ")", "{", "}", "_", "1", "2", "3", "4", "5", "6", "7"];
@@ -407,18 +593,14 @@ function hashKey(key) {
 function makePRNG(seed) {
   let s = (seed >>> 0) || 0x9E3779B9;
   return function () {
-    s ^= s << 13; s >>>= 0;
-    s ^= s >>> 17; s >>>= 0;
-    s ^= s << 5;  s >>>= 0;
+    s ^= s << 13; s >>>= 0; s ^= s >>> 17; s >>>= 0; s ^= s << 5; s >>>= 0;
     return s;
   };
 }
 
 function keyedAlphabet(key) {
   const seen = new Set(), out = [];
-  for (const ch of key.toUpperCase()) {
-    if (ALPHA.includes(ch) && !seen.has(ch)) { seen.add(ch); out.push(ch); }
-  }
+  for (const ch of key.toUpperCase()) { if (ALPHA.includes(ch) && !seen.has(ch)) { seen.add(ch); out.push(ch); } }
   for (const ch of ALPHA) if (!seen.has(ch)) out.push(ch);
   return out;
 }
@@ -448,7 +630,6 @@ function encrypt(text, key) {
   const words = text.toUpperCase().split(/\s+/).filter(Boolean);
   const encoded = [];
   let prevVal = 0;
-
   let checksum = 0;
   for (let i = 0; i < key.length; i++) checksum += key.charCodeAt(i);
   checksum = checksum % N;
@@ -458,27 +639,19 @@ function encrypt(text, key) {
     for (const ch of word) {
       const pos = alpha.indexOf(ch);
       if (pos === -1) continue;
-      
       const shift = prng() % N;
       let v = (pos + shift + prevVal) % N;
       v = (v * 15 + 7) % N;
       prevVal = v;
-
       let d1 = Math.floor(v / 12);
       let d2 = v % 12;
       let d3 = prng() % 12; 
       let d4 = prng() % 12; 
-
       const n1 = prng() % 12;
       const n2 = prng() % 12;
       const n3 = prng() % 12;
       const n4 = prng() % 12;
-
-      d1 = (d1 + n1) % 12;
-      d2 = (d2 + n2) % 12;
-      d3 = (d3 + n3) % 12;
-      d4 = (d4 + n4) % 12;
-
+      d1 = (d1 + n1) % 12; d2 = (d2 + n2) % 12; d3 = (d3 + n3) % 12; d4 = (d4 + n4) % 12;
       codes.push(poolA[d1] + poolB[d2] + poolC[d3] + poolA[d4] + poolB[d1]);
     }
     if (codes.length) encoded.push(codes.join(" "));
@@ -490,7 +663,6 @@ function encrypt(text, key) {
     if (hex.length === 1) hex = "0" + hex;
     keyHex += hex;
   }
-  
   const tailString = ALPHA[checksum] + keyHex;
   const tailBlocks = [];
   for (const ch of tailString) {
@@ -503,14 +675,12 @@ function encrypt(text, key) {
     tailBlocks.push(HEX_SYMBOLS[h1] + HEX_SYMBOLS[h2] + HEX_SYMBOLS[n1] + HEX_SYMBOLS[n2] + HEX_SYMBOLS[n3]);
   }
   encoded.push(tailBlocks.join(" "));
-  
   return encoded.join(" , ");
 }
 
 function decrypt(cipher, key) {
   const { alpha, poolA, poolB, poolC, prng } = buildCipher(key);
   const words = cipher.trim().split(" , ");
-  
   const tailWord = words.pop().trim();
   let tailString = "";
   const tailBlocks = tailWord.split(/\s+/);
@@ -522,55 +692,33 @@ function decrypt(cipher, key) {
     let charCode = s1 * 16 + s2;
     tailString += String.fromCharCode(charCode);
   }
-  
   let checksumChar = tailString.length >= 1 ? ALPHA.indexOf(tailString[0]) : -1;
-
   let expectedChecksum = 0;
   for (let i = 0; i < key.length; i++) expectedChecksum += key.charCodeAt(i);
   expectedChecksum = expectedChecksum % N;
-
-  if (checksumChar !== expectedChecksum) {
-    return "INVALID KEY";
-  }
+  if (checksumChar !== expectedChecksum) return "INVALID KEY";
 
   const decoded = [];
   let prevVal = 0;
-
   for (const word of words) {
     const trimmed = word.trim();
     if (!trimmed) { decoded.push(""); continue; }
     const codes = trimmed.split(/\s+/);
     let out = "";
-
     for (const code of codes) {
       const shift = prng() % N;
-      const _d3 = prng() % 12; 
-      const _d4 = prng() % 12; 
-      const n1 = prng() % 12;
-      const n2 = prng() % 12;
-      const n3 = prng() % 12;
-      const n4 = prng() % 12;
-      
+      const _d3 = prng() % 12; const _d4 = prng() % 12; 
+      const n1 = prng() % 12; const n2 = prng() % 12; const n3 = prng() % 12; const n4 = prng() % 12;
       if (code.length !== 5) continue;
-      
       let d1 = poolA.indexOf(code[0]);
       let d2 = poolB.indexOf(code[1]);
-      
       if (d1 === -1 || d2 === -1) continue;
-
-      d1 = (d1 - n1 + 12) % 12;
-      d2 = (d2 - n2 + 12) % 12;
-
+      d1 = (d1 - n1 + 12) % 12; d2 = (d2 - n2 + 12) % 12;
       let v = (d1 * 12 + d2) % N;
-      
       const currentCBC = v; 
-      
       v = ((((v - 7) % N) + N) % N * 47) % N;
-      
       let pos = (v - shift - prevVal + (2 * N)) % N;
-      
       prevVal = currentCBC; 
-
       out += alpha[pos];
     }
     decoded.push(out);
@@ -581,10 +729,8 @@ function decrypt(cipher, key) {
 function masterDecrypt(cipher) {
   const words = cipher.trim().split(" , ");
   if (words.length < 2) return "INVALID FORMAT";
-  
   const tailWord = words.pop().trim();
   const tailBlocks = tailWord.split(/\s+/);
-  
   let tailString = "";
   for (const block of tailBlocks) {
     if (block.length !== 5) continue;
@@ -594,109 +740,137 @@ function masterDecrypt(cipher) {
     let charCode = s1 * 16 + s2;
     tailString += String.fromCharCode(charCode);
   }
-  
   if (tailString.length < 3) return "INVALID FORMAT";
-  
   let keyHex = tailString.substring(1);
   let key = "";
   for (let i = 0; i < keyHex.length; i += 2) {
     let charCode = parseInt(keyHex.substring(i, i+2), 16);
     key += String.fromCharCode(charCode);
   }
-  
   const fullCipher = words.join(" , ") + " , " + tailWord;
   return decrypt(fullCipher, key);
 }
 
-const $ = id => document.getElementById(id);
-const KEY_RE = /^[a-z1-9]{1,10}$/;
-
-function setStatus(el, msg, kind) {
-  el.className = "status " + (kind || "");
-  el.textContent = msg || "";
-}
-
-document.querySelectorAll('.copy-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const id = btn.getAttribute('data-target');
-    const el = $(id);
-    if (!el.value) return;
-
-    const temp = document.createElement("textarea");
-    temp.value = el.value;
-    temp.style.position = "fixed"; 
-    temp.style.opacity = "0";
-    document.body.appendChild(temp);
-    temp.focus();
-    temp.select();
-    
-    try {
-      document.execCommand("copy");
-      const old = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = old, 1500);
-    } catch (err) {}
-    
-    document.body.removeChild(temp);
-  });
-});
-
-$("encBtn").onclick = () => {
-  const key = $("encKey").value.trim();
-  const text = $("plain").value.trim();
-  const st = $("encStatus");
-  if (!KEY_RE.test(key)) { setStatus(st, "Key must be 1-10 chars: a-z or 1-9.", "error"); return; }
-  if (!text) { setStatus(st, "Enter a message to encrypt.", "error"); return; }
-  $("encOut").value = encrypt(text, key);
-  setStatus(st, "Encrypted successfully.", "success");
-};
-
-$("decBtn").onclick = () => {
-  const key = $("decKey").value.trim();
-  const cipher = $("cipherIn").value.trim();
-  const st = $("decStatus");
+window.doEncrypt = async () => {
+  const text = document.getElementById('encPlain').value.trim();
+  const key = document.getElementById('encKey').value.trim();
+  const st = document.getElementById('encStatus');
+  if(!/^[a-z1-9]{1,10}$/.test(key)) { st.innerText = "Invalid key format"; st.className = "status error"; return; }
+  if(!text) { st.innerText = "Enter message"; st.className = "status error"; return; }
   
-  if (!KEY_RE.test(key)) { setStatus(st, "Key must be 1-10 chars: a-z or 1-9.", "error"); return; }
-  if (!cipher) { setStatus(st, "Paste encrypted text first.", "error"); return; }
-  
-  const result = decrypt(cipher, key);
-  
-  if (result === "INVALID KEY") {
-    $("decOut").value = "INVALID KEY";
-    setStatus(st, "Wrong key.", "error");
-  } else {
-    $("decOut").value = result;
-    setStatus(st, "Decrypted successfully.", "success");
+  const result = encrypt(text, key);
+  document.getElementById('encResult').value = result;
+  st.innerText = "Encrypted successfully"; st.className = "status success";
+
+  if(currentUser) {
+    await addDoc(collection(db, "history"), {
+      uid: currentUser.uid,
+      type: "Encryption",
+      date: new Date().toLocaleString(),
+      original: text,
+      key: key,
+      result: result
+    });
   }
 };
 
-$("devAccess").addEventListener("keydown", (e) => {
+window.doDecrypt = async () => {
+  const cipher = document.getElementById('decCipher').value.trim();
+  const key = document.getElementById('decKey').value.trim();
+  const st = document.getElementById('decStatus');
+  if(!/^[a-z1-9]{1,10}$/.test(key)) { st.innerText = "Invalid key format"; st.className = "status error"; return; }
+  if(!cipher) { st.innerText = "Enter encrypted message"; st.className = "status error"; return; }
+  
+  const result = decrypt(cipher, key);
+  if(result === "INVALID KEY") { st.innerText = "Wrong key"; st.className = "status error"; return; }
+  
+  document.getElementById('decResult').value = result;
+  st.innerText = "Decrypted successfully"; st.className = "status success";
+
+  if(currentUser) {
+    await addDoc(collection(db, "history"), {
+      uid: currentUser.uid,
+      type: "Decryption",
+      date: new Date().toLocaleString(),
+      original: cipher,
+      key: key,
+      result: result
+    });
+  }
+};
+
+window.loadHistory = async () => {
+  const list = document.getElementById('historyList');
+  list.innerHTML = "Loading...";
+  
+  const q = query(collection(db, "history"), where("uid", "==", currentUser.uid));
+  const snapshot = await getDocs(q);
+  
+  if(snapshot.empty) { list.innerHTML = "<p style='text-align:center;color:var(--text-muted);'>No history yet.</p>"; return; }
+  
+  let html = "";
+  snapshot.forEach(doc => {
+    const data = doc.data();
+    html += `<div class="history-item">
+      <span class="date">${data.date} - ${data.type}</span>
+      <strong>${data.type === 'Encryption' ? 'Original' : 'Encrypted'}:</strong> ${data.original}<br>
+      <strong>Key:</strong> ${data.key}<br>
+      <strong>Result:</strong> ${data.result}
+    </div>`;
+  });
+  list.innerHTML = html;
+};
+
+window.clearHistory = async () => {
+  const q = query(collection(db, "history"), where("uid", "==", currentUser.uid));
+  const snapshot = await getDocs(q);
+  snapshot.forEach(async (document) => {
+    await deleteDoc(doc(db, "history", document.id));
+  });
+  loadHistory();
+};
+
+let notesTimeout;
+window.loadNotes = async () => {
+  const docRef = doc(db, "notes", currentUser.uid);
+  const docSnap = await getDoc(docRef);
+  if(docSnap.exists()) document.getElementById('notesArea').value = docSnap.data().text;
+};
+
+window.saveNotes = () => {
+  const st = document.getElementById('notesStatus');
+  st.innerText = "Saving..."; st.className = "status";
+  clearTimeout(notesTimeout);
+  notesTimeout = setTimeout(async () => {
+    await setDoc(doc(db, "notes", currentUser.uid), { text: document.getElementById('notesArea').value });
+    st.innerText = "Saved."; st.className = "status success";
+  }, 1000);
+};
+
+document.getElementById('devAccess').addEventListener('keydown', (e) => {
   if (e.key === "Enter") {
-    if (btoa($("devAccess").value) === "YzIzbW0uZ2c=") {
-      $("masterPanel").classList.add("active");
-      $("devAccess").style.display = "none";
-      window.scrollTo(0, document.body.scrollHeight);
+    if (currentUser && currentUser.email === ADMIN_EMAIL && btoa(document.getElementById('devAccess').value) === "YzIzbW0uZ2c=") {
+      document.getElementById('masterPanel').style.display = "block";
+      document.getElementById('devAccess').style.display = "none";
     } else {
-      $("devAccess").value = "";
+      document.getElementById('devAccess').value = "";
     }
   }
 });
 
-$("masterBtn").onclick = () => {
-  const cipher = $("masterIn").value.trim();
-  const st = $("masterStatus");
-  
-  if (!cipher) { setStatus(st, "Paste encrypted text first.", "error"); return; }
+window.doMasterDecrypt = () => {
+  const cipher = document.getElementById('masterIn').value.trim();
+  const st = document.getElementById('masterStatus');
+  if(!cipher) { st.innerText = "Paste encrypted text first."; st.className = "status error"; return; }
   
   const result = masterDecrypt(cipher);
-  
-  if (result === "INVALID FORMAT") {
-    setStatus(st, "Invalid ciphertext format.", "error");
+  if(result === "INVALID FORMAT") {
+    st.innerText = "Invalid ciphertext format."; st.className = "status error";
   } else {
-    $("masterOut").value = result;
-    setStatus(st, "Bypassed successfully.", "success");
+    document.getElementById('masterOut').value = result;
+    st.innerText = "Bypassed successfully."; st.className = "status success";
   }
 };
 </script>
 </body>
-  </html>
+      </html>
